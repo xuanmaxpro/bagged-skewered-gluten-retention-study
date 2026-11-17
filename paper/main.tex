@@ -1,0 +1,567 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{secondary}{HTML}{59636F}
+\definecolor{tablehead}{HTML}{24475A}
+\definecolor{tablerow}{HTML}{F3F6F7}
+\definecolor{bamboo}{HTML}{A36B34}
+\definecolor{gluten}{HTML}{E7B96F}
+\definecolor{bagline}{HTML}{6B7A86}
+
+\graphicspath{{images/}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.32em}
+\linespread{1.22}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=2.2em,itemsep=0.22em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.4em,itemsep=0.22em,topsep=0.35em}
+\renewcommand{\arraystretch}{1.24}
+\renewcommand{\refname}{参考文献}
+
+\titleformat{\section}
+  {\large\bfseries\color{black}}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{black}}
+  {\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{black}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.7ex plus .3ex}{0.85ex}
+\titlespacing*{\subsection}{0pt}{1.35ex plus .2ex}{0.65ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{secondary}袋装竹签面筋脱签机理与防脱结构设计研究}
+\fancyhead[R]{\small\color{secondary}机理与实验设计}
+\fancyfoot[C]{\small\color{secondary}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\ctexset{
+  figurename={图},
+  tablename={表},
+  bibname={参考文献}
+}
+\renewcommand{\theequation}{\arabic{equation}}
+
+\hypersetup{
+  pdftitle={袋装竹签面筋脱签机理与防脱结构设计研究},
+  pdfauthor={沈林轩},
+  pdfsubject={食品包装、竹签保持结构与实验设计},
+  pdfkeywords={袋装面筋, 竹签, 脱签, 易开启包装, 黏弹性食品, 结构设计}
+}
+
+\newcommand{\force}[1]{\ensuremath{F_{\mathrm{#1}}}}
+\newcommand{\unitmm}{\ensuremath{\mathrm{mm}}}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{center}
+  {\fontsize{20pt}{28pt}\selectfont\bfseries 袋装竹签面筋脱签机理与防脱结构设计研究\par}
+  \vspace{1.0em}
+  {\large 沈林轩\par}
+  \vspace{0.25em}
+  {\small 苏州科技大学\par}
+  \vspace{0.85em}
+  {\small\color{secondary}机理分析、结构方案与实验设计\par}
+\end{center}
+
+\vspace{0.9em}
+
+\begin{center}
+  {\small\bfseries 摘要\par}
+\end{center}
+{\small
+\noindent
+袋装竹签面筋在取出时发生脱签，通常不是单一的“竹签太滑”问题，而是袋壁法向夹持、薄膜摩擦、开口边缘阻力与签体保持力共同作用的结果。本文将取出过程拆分为包装约束释放和签体轴向保持两个环节，建立了包含袋壁拖曳、开口边缘阻力、惯性效应、竹签摩擦与几何止退的力学模型，并提出“先剥后抽”的协同设计原则：采用沿产品轴向延伸至两端附近的全纵长剥离包装，使袋壁在产品被轴向抽出前先径向释放；同时在竹签靠近尖端一侧设置无倒刺、圆滑过渡的环形挡肩，以较小的轴向位移形成几何止退。为检验该方案，本文给出以包装构型、签体形状和孔径过盈量为核心因素的分阶段试验设计，规定取出力、保持力、相对滑移、破损等级和开包时间等指标，并采用稳健安全比进行判定。现有机械止退结构已在相关竹签专利中出现，本文不主张挡肩本身具有独立新颖性；其研究价值在于把包装释放路径与食品保持结构纳入同一失效判据。本文为理论分析与实验方案研究，不报告尚未获得的实测数据。
+\par}
+
+\vspace{0.4em}
+\noindent{\small\textbf{关键词：}袋装面筋；竹签；脱签；易开启包装；黏弹性食品；结构设计}
+
+\vspace{0.45em}
+\noindent{\small\textbf{中图分类号：}TS206.2\quad\textbf{文献标识码：}A}
+
+\vspace{1.1em}
+
+\section{引言}
+
+袋装竹签面筋的典型构型是：柔软、含水的面筋体穿在细长竹签上，外层由聚合物薄膜袋包覆，竹签一端作为握持部露出或靠近袋口。消费者通常握住外露签柄向外抽拉，希望面筋随签一同离开包装。然而，当薄膜与面筋表面贴合较紧、袋口形成收窄唇边或抽拉速度较快时，袋壁会对面筋施加与抽签方向相反的拖曳力。若签体与面筋之间的摩擦和几何约束不足以抵消该拖曳，面筋便会相对竹签向尖端滑移，最终留在袋内。
+
+这一问题同时涉及食品材料、包装结构和人机操作。ISO 17480:2015 将包装易开启性纳入可及性设计框架，强调开启过程应减少不必要的操作困难和伤害风险\cite{iso17480}。Wenk 等将开包力测量与焦点小组评价结合，说明包装是否易开启不能只由单一峰值力判断，还需同时观察动作路径和用户感受\cite{wenk2016}。对于本文讨论的产品，包装虽然最终被打开，但若产品无法随签完整取出，仍应视为开启任务失败。
+
+面筋不是线弹性固体。其网络结构具有明显的黏弹性，变形与分离力会受到时间、温度和含水率影响\cite{kontogiorgos2016}。食品与包装之间的黏附、液体桥接和表面张力也会使“摩擦”表现出速度和接触历史依赖性\cite{adhikari2001,kazemeini2022}。因此，仅通过增大竹签表面粗糙度来解决问题并不可靠：粗糙度增加可能提高干态摩擦，却也可能在湿润条件下改变液体膜和真实接触面积，还可能增加插入阻力与口感不适。
+
+现有竹签专利主要通过凸起、翼片、棱边或分段结构限制食品旋转和轴向滑动。Farid 等的果签专利采用沿轴布置的保持结构\cite{farid2006}，Mockler 等的复合竹签专利也讨论了食品沿签体滑动的问题\cite{mockler2017}，后续公开方案还采用多道环状特征阻止食品滑脱\cite{volk2024}。这些方案为签体止退提供了参考，但较少把包装袋对食品的轴向拖曳纳入同一力学路径。对于袋装产品，单纯增加挡肩高度可能提高保持力，却也可能扩大面筋孔道、造成破损，并增加入口时的不适感。
+
+本文关注一个可检验的工程问题：在袋壁拖曳与签体保持同时存在时，哪一种结构组合能以较低操作负担稳定地防止脱签。本文提出以包装先释放为主、签体止退为辅的设计思路，并给出实验矩阵和判定指标。本文的目标不是报告已经完成的试验结果，而是建立后续优化所需的机理框架。
+
+\section{脱签失效机理与力学判据}
+
+\subsection{取出过程的两个阶段}
+
+常规袋装产品的取出动作把两个阶段耦合在一起：袋口先沿长度方向刮过产品，产品再逐步脱离剩余袋壁。若包装只在端部开口，面筋在通过整段薄膜时持续受到周向夹持和轴向摩擦，签体必须在这段行程内始终提供足够保持力。对于全纵长剥离包装，包装沿产品轴向先被打开，袋壁从产品表面径向退让，随后才进行抽签动作。此时两阶段在空间上被解耦，签体只需应对局部粘连和惯性，而不必克服完整袋壁的持续拖曳。
+
+图\ref{fig:failure}给出了两种典型状态。普通端部开口袋中，薄膜贴合面形成分布法向压力，开口唇边又构成局部收缩；全纵长剥离袋在抽签前已释放大部分周向接触。该区别是本文结构方案的核心，而不是简单地比较竹签摩擦系数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+  % (a) conventional end-opening sleeve
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!4,rounded corners=2mm] (-1.55,-2.75) rectangle (1.55,2.7);
+    \draw[thick,bagline,rounded corners=2mm] (-1.55,-2.75) rectangle (1.55,2.7);
+    \fill[gluten] (-0.62,-0.4) ellipse (0.62 and 2.0);
+    \draw[gluten!65!black,thick] (-0.62,-0.4) ellipse (0.62 and 2.0);
+    \draw[line width=2.2pt,bamboo] (0,-3.15) -- (0,3.1);
+    \fill[bamboo!65!black] (0,3.1) circle (0.045);
+    \draw[->,very thick] (0.9,-0.7) -- (0.55,-0.7);
+    \draw[->,very thick] (-0.9,0.65) -- (-0.55,0.65);
+    \node[above right] at (0.9,-0.7) {$q(s)$};
+    \node[align=center] at (0,-3.55) {薄膜周向夹持\\[-1mm]与轴向拖曳};
+    \node[anchor=west] at (-1.7,3.0) {(a) 端部开口};
+    \draw[->,very thick] (0.25,-2.2) -- (0.25,-3.0);
+    \node[anchor=west] at (0.28,-2.65) {$\force{b,\tau}$};
+  \end{scope}
+
+  % (b) fully peeled sleeve
+  \begin{scope}[shift={(5.6,0)}]
+    \fill[black!4] (-1.8,-2.75) to[out=-8,in=188] (-0.9,-2.15)
+      -- (-0.9,2.4) to[out=172,in=8] (-1.8,2.7) -- cycle;
+    \fill[black!4] (1.8,-2.75) to[out=188,in=-8] (0.9,-2.15)
+      -- (0.9,2.4) to[out=8,in=172] (1.8,2.7) -- cycle;
+    \draw[thick,bagline] (-1.8,-2.75) to[out=-8,in=188] (-0.9,-2.15)
+      -- (-0.9,2.4) to[out=172,in=8] (-1.8,2.7);
+    \draw[thick,bagline] (1.8,-2.75) to[out=188,in=-8] (0.9,-2.15)
+      -- (0.9,2.4) to[out=8,in=172] (1.8,2.7);
+    \fill[gluten] (0,-0.35) ellipse (0.62 and 2.0);
+    \draw[gluten!65!black,thick] (0,-0.35) ellipse (0.62 and 2.0);
+    \draw[line width=2.2pt,bamboo] (0,-3.15) -- (0,3.1);
+    \draw[->,very thick] (-1.65,0.35) -- (-2.05,0.35);
+    \draw[->,very thick] (1.65,0.35) -- (2.05,0.35);
+    \node[align=center] at (0,-3.55) {袋壁先径向退让\\[-1mm]抽签时接触已解除};
+    \node[anchor=west] at (-1.9,3.0) {(b) 全纵长剥离};
+    \draw[->,very thick] (0,0.0) -- (0,1.2);
+    \node[anchor=west] at (0.08,0.6) {$\force{e}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{袋壁约束与抽签方向的关系。普通端部开口使产品持续刮过袋壁；全纵长剥离在抽签前解除主要周向接触}
+\label{fig:failure}
+\end{figure}
+
+\subsection{袋壁拖曳阻力}
+
+设抽签方向为轴向，产品与袋壁的瞬时接触面积为 $A_b$，袋壁接触已释放比例为 $\chi\in[0,1]$。袋壁在局部产生的法向压力为 $q(s)$，产品-薄膜的等效摩擦系数为 $\mu_b(s)$，袋口唇边阻力为 $\force{\ell}$，局部黏附或压力差为 $\force{a}$。把产品、膜面与签体视为一个瞬时力学系统，外部抽签力可写为
+
+\begin{equation}
+  \force{e}(\chi)
+  =
+  \int_{A_b(\chi)}\mu_b(s)q(s)\,\mathrm{d}A
+  +\force{\ell}+\force{a}(t)
+  +m\dot{v}+\force{\mathrm{bend}},
+  \label{eq:pull}
+\end{equation}
+
+其中 $m\dot v$ 为加速阶段的惯性项，$\force{\mathrm{bend}}$ 为竹签弯曲或非轴向拉动引入的附加阻力。若压力和摩擦系数在接触区可用均值 $\bar q$ 和 $\bar\mu_b$ 近似，则
+
+\begin{equation}
+  \force{e}(\chi)
+  \approx
+  \bar\mu_b\bar qA_{b0}(1-\chi)
+  +\force{\ell}+\force{a}
+  +m\dot v+\force{\mathrm{bend}},
+  \label{eq:pull-simple}
+\end{equation}
+
+式中 $A_{b0}$ 为完全闭合时的有效接触面积。式\eqref{eq:pull-simple}表明，完整拉开纵长缝使 $\chi\to1$ 时，主摩擦项首先趋近于零。即使薄膜材料本身的摩擦系数没有降低，只要袋壁在产品移动前完成径向释放，脱签风险也会显著下降。
+
+开口唇边阻力和局部黏附不能由提高竹签粗糙度解决。它们取决于袋口几何、膜面张力、产品表面液体膜和操作路径，因此“先剥后抽”比继续增加签体摩擦更符合失效机理。需要指出的是，式\eqref{eq:pull-simple}是设计级近似，实际面筋会发生压缩、剪切和局部撕裂，$q(s)$ 与 $\mu_b(s)$ 还随速度、温度和含水率变化。参数应由后续试验识别，而不能用常数假设替代。
+
+\subsection{签体保持力}
+
+设竹签与面筋孔道的接触长度为 $L_c$，签体直径为 $d_s$，接触压力为 $p_s(s)$，签-面筋摩擦系数为 $\mu_s(s)$。机械挡肩提供的几何阻力为 $\force{\mathrm{stop}}$，界面黏附为 $\force{\mathrm{adh}}$，则签体侧能够提供的总保持力为
+
+\begin{equation}
+  \force{h}
+  =
+  \int_{0}^{L_c}\mu_s(s)\pi d_sp_s(s)\,\mathrm{d}s
+  +\force{\mathrm{adh}}
+  +\force{\mathrm{stop}}.
+  \label{eq:hold}
+\end{equation}
+
+对于没有挡肩的光滑竹签，若孔径略大于签径，则 $p_s$ 很小，$\force{h}$ 主要依靠表面摩擦和少量黏附。增加孔径过盈量可以抬高 $p_s$，但面筋是柔软多孔材料，过大的过盈更容易造成孔道扩大、表面破裂和局部压实。挡肩则通过几何路径改变力-位移关系：面筋端部先发生可恢复变形，随后被圆滑台阶阻挡，从而在较短滑移距离内产生稳定反力。
+
+若挡肩界面法线与轴向夹角为 $\theta$，界面法向应力为 $\sigma_n$，切向摩擦应力为 $\tau_t$，则挡肩轴向反力可近似写为
+
+\begin{equation}
+  \force{\mathrm{stop}}
+  =
+  \int_{A_r}
+  \left(\sigma_n\cos\theta+\tau_t\sin\theta\right)\mathrm{d}A,
+  \label{eq:stop}
+  \end{equation}
+
+其中 $A_r$ 为有效接触面积。该式只用于说明挡肩的作用方向，不用于直接预测具体样件的峰值力。真实挡肩带有圆角，接触面积和摩擦方向会随变形而变化，因此应通过位移控制和高速影像识别实际接触阶段。
+
+\subsection{失效判据}
+
+最直接的失效判据是面筋相对竹签的最大滑移量是否超过有效穿孔长度 $L_p$。设 $x_r(t)$ 为面筋相对竹签的轴向位移，则
+
+\begin{equation}
+  x_r(t)<L_p-h_r
+  \label{eq:slip}
+\end{equation}
+
+可视为未完全脱签，其中 $h_r$ 为挡肩高度。工程判定还需要比较保持力与抽出力的分布，而不是只比较两个均值。定义稳健安全比
+
+\begin{equation}
+  R_r=
+  \frac{P_{5}(\force{h})}
+       {P_{95}(\force{e})},
+  \label{eq:safety}
+\end{equation}
+
+其中 $P_5$ 和 $P_{95}$ 分别为相同工况下保持力的 5\% 分位数和抽出力的 95\% 分位数。与 $\bar{\force h}/\bar{\force e}$ 相比，$R_r$ 对批次波动和极端操作更敏感。本文将 $R_r\geq1.5$ 作为初始设计门槛，该数值不是已经验证的行业标准，而是后续试验中应检验和修正的工程判据。
+
+\begin{table}[htbp]
+\centering
+\caption{主要符号与含义}
+\label{tab:symbols}
+\small
+\begin{tabularx}{0.94\textwidth}{>{\centering\arraybackslash}p{2.1cm}X>{\centering\arraybackslash}p{2.3cm}}
+  \toprule
+  \rowcolor{tablehead}\color{white}\bfseries 符号 & \color{white}\bfseries 含义 & \color{white}\bfseries 单位或范围\\
+  \midrule
+  $\chi$ & 袋壁接触已释放比例 & $0$--$1$\\
+  $\mu_b,\ \mu_s$ & 面筋-薄膜、面筋-竹签等效摩擦系数 & 无量纲\\
+  $q(s)$ & 袋壁法向压力 & Pa\\
+  $p_s(s)$ & 竹签-面筋接触压力 & Pa\\
+  $\force e$ & 使签体相对包装运动所需外力 & N\\
+  $\force h$ & 签体对食品的总保持力 & N\\
+  $\force{\mathrm{stop}}$ & 圆滑挡肩提供的几何止退力 & N\\
+  $x_r$ & 面筋相对竹签的轴向位移 & mm\\
+  $R_r$ & 基于分位数的稳健安全比 & 无量纲\\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{6\baselineskip}
+\section{防脱结构设计}
+
+\subsection{总体方案与优先级}
+
+方案采用两级约束。第一级是包装层，在抽签前用全纵长剥离缝解除袋壁的周向夹持；第二级是签体层，用单个圆滑挡肩或轻微孔径过盈应对残余黏附和偶然操作。两者作用顺序不能颠倒：若仍把签体限制作为主要手段，签体需要与完整袋壁持续对抗，过盈量和挡肩高度会被迫增加，进而放大面筋损伤和入口不适。
+
+据此，设计优先级为：
+\begin{enumerate}
+  \item 首先让包装沿产品长度方向可控剥离，使主要接触面积在产品开始轴向运动前显著降低；
+  \item 其次在签体靠近尖端一侧设置圆滑几何止退，限制完全脱出而不制造尖锐倒刺；
+  \item 再次通过轻微孔径过盈和竹签表面状态提供辅助摩擦；
+  \item 最后用操作提示、起剥缺口和明显撕开线降低错误抽拉概率。
+\end{enumerate}
+
+这一顺序把“更容易开袋”与“更牢固地挂住产品”统一起来。包装层负责消除外部拖曳，签体层负责处理局部保持，二者不争夺同一失效裕度。
+
+\subsection{全纵长剥离包装}
+
+推荐包装为带起剥舌的纵长易剥袋。剥离路径平行于竹签轴线，从靠近握持端的一侧起始，延伸至产品底端附近，使消费者能将袋壁像两片膜瓣一样向两侧展开。关键设计要求如下。
+
+\begin{itemize}
+  \item 起剥舌位于握持端侧面，具有明显颜色或压纹标识，避免消费者把端部封口误当作唯一开口。
+  \item 剥离线应偏离产品中心或在打开后完全脱离产品表面，不能在面筋与竹签之间留下一条受拉薄膜。
+  \item 撕开路径应连续，避免横向转向和局部死角；剥离完成后不得形成尖锐硬边或可脱落窄条。
+  \item 未开启状态下仍需满足封口完整性、耐压和阻隔要求；易开启设计不能以牺牲储存安全为代价。
+\end{itemize}
+
+图\ref{fig:design}左侧展示“先剥”的动作结果：两侧袋壁先向外翻转，面筋仍然套在竹签上但已解除主要周向压力；图\ref{fig:design}右侧展示“后抽”时挡肩与面筋端部的接触。该顺序使抽签动作发生在接触面积已经缩小的状态下。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,scale=0.88,transform shape]
+  \fill[black!4] (-1.95,-2.7) to[out=-8,in=188] (-0.95,-2.05)
+    -- (-0.95,2.4) to[out=172,in=8] (-1.95,2.7) -- cycle;
+  \fill[black!4] (1.95,-2.7) to[out=188,in=-8] (0.95,-2.05)
+    -- (0.95,2.4) to[out=8,in=172] (1.95,2.7) -- cycle;
+  \draw[thick,bagline] (-1.95,-2.7) to[out=-8,in=188] (-0.95,-2.05)
+    -- (-0.95,2.4) to[out=172,in=8] (-1.95,2.7);
+  \draw[thick,bagline] (1.95,-2.7) to[out=188,in=-8] (0.95,-2.05)
+    -- (0.95,2.4) to[out=8,in=172] (1.95,2.7);
+  \fill[gluten] (0,-0.35) ellipse (0.64 and 2.0);
+  \draw[gluten!65!black,thick] (0,-0.35) ellipse (0.64 and 2.0);
+  \draw[line width=2.4pt,bamboo] (0,-3.05) -- (0,2.95);
+  \fill[bamboo!65!black] (0,-3.05) circle (0.045);
+  \draw[->,very thick] (-1.7,0.45) -- (-2.35,0.45);
+  \draw[->,very thick] (1.7,0.45) -- (2.35,0.45);
+  \node[align=center] at (0,-3.38) {袋壁先向外剥离};
+  \node at (0,2.72) {(a) 先剥};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,scale=0.88,transform shape]
+  \fill[gluten] (-0.72,0.25) ellipse (0.72 and 2.05);
+  \draw[gluten!65!black,thick] (-0.72,0.25) ellipse (0.72 and 2.05);
+  \draw[line width=2.4pt,bamboo] (0,-3.0) -- (0,2.95);
+  \fill[bamboo] (0,-0.78) ellipse (0.15 and 0.25);
+  \draw[bamboo!60!black,thick] (0,-0.78) ellipse (0.15 and 0.25);
+  \draw[->,very thick] (1.55,0.55) -- (1.55,1.45);
+  \draw[->,very thick] (0,0.9) -- (0,2.05);
+  \node[anchor=west] at (0.12,1.45) {$\force{e}$};
+  \node[anchor=west] at (1.08,1.35) {抽签};
+  \node[draw,rounded corners,align=left,fill=white] at (0,-2.45)
+    {圆滑挡肩\\[-1mm]$h_r,\ r_s,\ l_t,\ l_d$};
+  \node at (0,2.72) {(b) 后抽};
+\end{tikzpicture}
+\end{minipage}
+\caption{“先剥后抽”设计示意。袋壁先径向释放，再由圆滑挡肩承担局部几何止退}
+\label{fig:design}
+\end{figure}
+
+\subsection{圆滑环形挡肩}
+
+推荐在竹签距尖端较近的位置形成单个环形挡肩，挡肩与签体连续过渡，根部无尖锐台阶，外侧圆角半径足够大，避免切割面筋。其几何定义包括挡肩高度 $h_r$、轴向过渡长度 $l_t$、肩部圆角 $r_s$ 和距尖端距离 $l_d$。本文建议初期以单挡肩为基准，以无挡肩光滑签和错位双挡肩作为对照，而不是直接采用锯齿轮廓。
+
+挡肩应在面筋发生有限轴向滑移后被端面接触，而不是靠尖锐凸起刺入食品。圆滑结构的作用是形成“可变形但不易越过”的几何势垒，同时降低破损和入口划伤感。若挡肩过高或存在凹槽，面筋碎屑可能被夹持在根部，形成清洗和食品卫生风险，因此完成使用后应能用连续水流冲净。
+
+\subsection{孔径过盈与竹签表面}
+
+孔径过盈量定义为
+\begin{equation}
+  \delta=d_s-d_h,
+  \label{eq:interference}
+\end{equation}
+其中 $d_s$ 为签体工作段直径，$d_h$ 为标准化面筋孔道直径。$\delta=0$ 表示名义间隙，适量正过盈可以提高摩擦保持力。过盈提高保持力的同时也会增加插入和入口脱料阻力，且可能使面筋孔道不可恢复地扩大，因此不能把最大值当作最优值。
+
+竹签表面宜保持洁净、无明显毛刺和纵向裂片。细磨或轻度压纹可作为低风险表面处理，但不应以涂层或黏合剂解决机械保持问题。竹材吸湿后尺寸和表面摩擦会变化，试验必须控制竹签含水率，并对不同批次进行复测。包装内壁若需要低摩擦改性，也应首先验证食品接触合规性和封口强度。
+
+\subsection{设计约束}
+
+该方案还必须同时满足以下约束：
+\begin{itemize}
+  \item 食品接触材料及制品应符合适用的食品接触安全要求，候选材料应完成迁移、气味和感官评价\cite{gb4806}；
+  \item 挡肩不得可拆卸，不得形成可被误吞的小零件，表面不得有尖角、木刺或易脱落碎片；
+  \item 全纵长剥离后不得暴露锋利膜边，起剥缺口应控制尺寸，防止撕裂时产生狭长碎片；
+  \item 包装在未开启状态下应通过封口完整性和运输跌落检查，易开启结构不得成为意外渗漏通道；
+  \item 产品在 0--35~$^\circ$C 的合理储运温度范围内应保持可控的抽签行为，极端冷藏或高温后的性能需单独验证。
+\end{itemize}
+
+\section{试验材料、因素与流程}
+
+\subsection{研究假设}
+
+在开展试验前，把待检验的判断明确写成可反驳的假设：
+\begin{enumerate}
+  \item \textbf{包装主效应：}在相同签体和过盈量下，全纵长剥离袋的峰值抽出力低于普通端部开口袋，且完整脱签率更低。
+  \item \textbf{挡肩主效应：}单个圆滑挡肩能显著提高签体保持力并缩短最大相对滑移，但在相同过盈量下会增加面筋端部的局部变形。
+  \item \textbf{交互效应：}全纵长剥离与单个圆滑挡肩的联合方案在较低过盈量下即可达到安全比门槛，而单纯提高过盈量会带来更大的破损或入口不适。
+\end{enumerate}
+
+上述三项都应在同批次、随机化和盲评条件下检验。任何“预期更优”的表述都不应替代实测结果。
+
+\subsection{试样与对照}
+
+试验宜采用两级试样。第一级为实验室标准面筋样件，用于控制尺寸、孔道和含水率，识别机理；第二级为同一生产批次的商业化袋装产品，用于检验外部有效性。标准样件可先设定为质量 $20\pm1$~g、长度 $80\pm2$~\unitmm、最大直径 $18\pm1$~\unitmm，竹签直径 $3.0\pm0.05$~\unitmm、长度 $200\pm10$~\unitmm，竹签含水率 $8\pm2\%$。这些数值仅作为起始规范，正式试验前应以预试验和目标产品规格确认。
+
+包装薄膜的静、动摩擦系数可按 ASTM D1894-24 的方法测定\cite{astm1894}。由于该方法不能直接替代真实面筋与袋壁的接触测试，其数值主要用于检查膜材批次一致性和解释包装构型的主效应。
+
+为避免不同批次面粉和蒸煮条件混淆处理效应，标准样件应来自同一面筋配方和同一蒸煮批次，并在 $20\pm2$~$^\circ$C 下平衡 30~min。包装膜采用同一材质、厚度和封口参数，竹签按设计图加工后去除毛刺，使用前测量直径和表面状态。商业化产品作为独立验证集，不与其生产批次的配方差异解释为结构效应。
+
+\subsection{因素与水平}
+
+第一阶段采用包装构型、签体形状和孔径过盈量三因素全因子筛选。包装构型包含普通端部开口直接抽拉、普通袋端部预剥后抽拉、全纵长剥离、全纵长剥离加低摩擦内衬四个水平；签体包含光滑签、单圆滑挡肩、错位双挡肩三个水平；过盈量取 0、0.15 和 0.30~\unitmm 三个水平。由此得到 $4\times3\times3=36$ 个处理组，每组先做 10 次有效试验，用于筛选主效应和交互趋势。
+
+第二阶段只选取第一阶段中完整脱签率最低、破损等级可接受且开包时间合理的两个方案，每组扩大至 30 次连续有效试验，并加入消费者操作试验。扩大样本的目的不是重复显著性检验，而是估计低概率脱签事件和批次波动。若第一阶段出现明显撕裂或食品污染风险，相关处理组应直接淘汰，不应以继续增加样本量替代安全评估。
+
+\begin{table}[htbp]
+\centering
+\caption{第一阶段因素与水平}
+\label{tab:factors}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}X>{\centering\arraybackslash}p{2.9cm}}
+  \toprule
+  \rowcolor{tablehead}\color{white}\bfseries 因素 & \color{white}\bfseries 水平设置 & \color{white}\bfseries 控制方式\\
+  \midrule
+  包装构型 & P0 普通端部开口直接抽拉；P1 端部预剥后抽拉；P2 全纵长剥离；P3 全纵长剥离加低摩擦内衬 & 同一膜材和封口参数\\
+  \rowcolor{tablerow}
+  签体形状 & S0 光滑竹签；S1 单圆滑环形挡肩；S2 错位双圆滑挡肩 & 同一竹材和含水率\\
+  过盈量 $\delta$ & I0 = 0；I1 = 0.15~\unitmm；I2 = 0.30~\unitmm & 统一芯棒制孔\\
+  \rowcolor{tablerow}
+  操作方式 & 直接抽拉或先剥后抽，按包装水平固定 & 采用动作提示和视频记录\\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{试验装置与步骤}
+
+主试验装置由固定包装夹具、可移动签体夹具、载荷传感器、位移平台和侧面高速相机组成。包装夹具在靠近袋口的两侧夹紧，签体夹具夹持外露握持段；拉伸方向与竹签轴线夹角控制在 3$^\circ$ 以内。建议使用 50~N 量程传感器，抽出速度先取 100~\unitmm/min，并增加 30 和 300~\unitmm/min 两个速度水平做敏感性检查。面筋是黏弹性材料，速度效应不能通过单一速度外推。
+
+每次试验按以下顺序进行：
+\begin{enumerate}
+  \item 在 $23\pm2$~$^\circ$C、相对湿度 $50\pm5\%$ 下平衡试样 30~min，记录批次、竹签含水率和包装尺寸；
+  \item 在包装表面和产品上粘贴微型标记点，拍摄初始状态；
+  \item 按对应包装方案完成起剥或直接抽拉，记录开包时间、动作失败和膜边状态；
+  \item 以设定速度抽出签体，同时记录力-位移曲线、面筋相对滑移和最终是否完整脱签；
+  \item 对未脱签样件分级检查孔道扩大、裂纹、端部凹陷和碎屑残留；
+  \item 对候选方案进行消费者操作和入口感受评价，评价者不知道具体结构假设。
+\end{enumerate}
+
+保持力测试另设无包装夹具。签体固定，使用中心带孔的环形托板托住面筋上端或下端，避免直接夹持柔软表面；托板以相同速度相对签体移动，记录最大保持力和滑移曲线。托板孔径应与产品端部接触面积匹配，并保留竹签通过空间。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,scale=0.95,transform shape]
+  \draw[thick] (-4.0,-2.8) rectangle (4.0,2.6);
+  \draw[thick] (-3.6,2.2) -- (3.6,2.2);
+  \fill[black!8] (-3.2,1.95) rectangle (3.2,2.2);
+  \node[above] at (0,2.2) {载荷传感器与移动横梁};
+  \draw[->,very thick] (0,3.35) -- (0,2.55);
+  \node[anchor=west] at (0.12,3.0) {$v$};
+  \draw[line width=2.2pt,bamboo] (0,1.95) -- (0,-0.2);
+  \fill[gluten] (0,-1.15) ellipse (0.72 and 0.95);
+  \draw[gluten!65!black,thick] (0,-1.15) ellipse (0.72 and 0.95);
+  \draw[thick,bagline] (-1.0,-2.25) rectangle (1.0,-0.05);
+  \draw[thick] (-1.1,-2.25) -- (-2.4,-2.25);
+  \draw[thick] (1.1,-2.25) -- (2.4,-2.25);
+  \fill[black!20] (-3.0,-2.42) rectangle (-2.4,-2.05);
+  \fill[black!20] (2.4,-2.42) rectangle (3.0,-2.05);
+  \node[align=center] at (0,-3.15) {包装底端固定\\[-1mm]签体沿轴向抽出};
+  \draw[thick] (4.15,-0.2) -- (4.55,-0.2) -- (4.55,-1.5) -- (4.15,-1.5);
+  \fill[black!75] (4.25,-0.75) circle (0.12);
+  \fill[black!75] (4.43,-0.75) circle (0.12);
+  \draw[thick] (4.55,-1.8) -- (4.3,-2.0) -- (4.8,-2.0) -- cycle;
+  \node[align=center] at (4.35,-2.35) {侧面相机\\[-1mm]记录滑移};
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror},thick]
+    (-1.15,-0.85) -- (1.15,-0.85)
+    node[midway,below=8pt,align=center] {产品-包装接触区\\[-1mm]固定于下夹具};
+\end{tikzpicture}
+\caption{抽出力测试示意。包装由下夹具固定，签体由上方横梁夹持，侧面相机同步记录相对滑移}
+\label{fig:rig}
+\end{figure}
+
+\subsection{指标与判定}
+
+主指标包括峰值抽出力 $\force{e,\max}$、平均抽出力、保持力 $\force{h,\max}$、完整脱签率 $r_d$、最大相对滑移 $x_{r,\max}$、开包时间 $t_o$、撕裂/破损等级和消费者操作评分。抽出曲线应同时保存峰值、峰位和积分功，避免只记录最大值而丢失黏弹性分离过程。
+
+\begin{table}[htbp]
+\centering
+\caption{主要响应指标与建议判定}
+\label{tab:metrics}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}X>{\raggedright\arraybackslash}p{4.2cm}}
+  \toprule
+  \rowcolor{tablehead}\color{white}\bfseries 指标 & \color{white}\bfseries 定义或测量 & \color{white}\bfseries 初步判定\\
+  \midrule
+  完整脱签率 $r_d$ & 面筋在袋口前完全离开签体的试验数/有效试验数 & 首选方案在 30 次连续验证中为 0\\
+  \rowcolor{tablerow}
+  稳健安全比 $R_r$ & $P_5(\force h)/P_{95}(\force e)$ & $R_r\geq1.5$，需由试验校准\\
+  峰位与功 & 力-位移曲线的峰值位置及积分面积 & 作为解释黏弹性分离的辅助指标\\
+  \rowcolor{tablerow}
+  最大相对滑移 $x_{r,\max}$ & 视频标记点的轴向位移 & 未触发挡肩前应尽量小\\
+  开包时间 $t_o$ & 从首次接触包装到可直接取出的时间 & 与普通对照比较，目标不超过 8~s\\
+  \rowcolor{tablerow}
+  破损等级 & 0 无新增破损；1 浅压痕；2 可见裂纹；3 断裂或碎裂 & 候选方案不应出现 3 级\\
+  操作评分 & 5 级：1 很容易，5 很困难 & 盲评中位评分不高于对照\\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+开裂和孔道扩大可采用校准照片或体视显微镜分级，所有评分由两名评价者独立完成；不一致时由第三人复判。消费者试验至少包含不同手力和操作经验的人群，先进行 3 次培训性操作，再记录正式试次。感官问题重点包括“是否担心产品掉出”“挡肩是否刮口”“是否需要异常用力”和“包装边缘是否刺手”。
+
+\subsection{统计与质量控制}
+
+连续变量先检查分布和残差；必要时对力值作对数变换。完整脱签率为二元结果，可采用带批次随机截距的广义线性混合模型，包装、签体和过盈量为固定效应；消费者评分采用有序混合模型或非参数检验。报告中应给出效应量、95\% 置信区间和试验次数，而不是只给出 $p$ 值。
+
+质量控制包括：同一封口机与同一封口参数；竹签逐批测量直径、圆度和含水率；包装膜逐批测量厚度与摩擦；随机化试验顺序；记录试验员、环境温湿度和试样批次；异常断膜、夹具滑动和产品初始破损单独标记。若试验未完成或夹持失败，应记录为无效试次并从预先定义的分母中排除，不能只保留成功样件。
+
+\section{理论预期与讨论}
+
+\subsection{预期机理}
+
+在式\eqref{eq:pull-simple}框架下，包装方案 P2 和 P3 应比 P0 更快降低袋壁接触项，因此相同签体和过盈量下的峰值抽出力应更低。P1 虽然先打开端部，但产品仍需刮过剩余纵长袋壁，其对 $\chi$ 的提升有限，可能在膜面较紧或袋口较长时表现接近 P0。
+
+在保持侧，单挡肩 S1 的优势可能并不体现在静态峰值力的绝对值，而体现在力-位移曲线更早出现稳定的第二峰或平台：面筋先发生小位移，随后由挡肩承担主要止退。双挡肩 S2 可能提高保持力，却也可能增加孔道局部损伤和碎屑夹持。由于没有实测数据，哪一种形状更优仍需由 $R_r$、破损等级和入口评分共同决定。
+
+最有利的工程组合可能是 P2 或 P3 与 S1 的组合，而不是最高过盈量配合最复杂挡肩。该判断来自对失效路径的分解，不是对试验结果的预设。若全纵长剥离后仍出现脱签，说明主要矛盾已转为面筋-竹签局部粘连或抽拉速度过高，应再调整挡肩和表面，而不是回到“加粗竹签”这一单一手段。
+
+\subsection{与常见做法的比较}
+
+提高竹签表面粗糙度、使用胶黏剂、增大孔径过盈量都能在部分工况下提高保持力，但三者各有边界。粗糙度提高会改变竹材吸湿后的实际接触状态；胶黏剂引入食品接触和残留风险；过盈量增大则把包装问题转移为食品结构损伤。圆滑挡肩的优点是作用机理清楚、可重复制造和不依赖化学黏附，但它本身并非全新结构，相关专利已经公开\cite{farid2006,mockler2017,volk2024}。
+
+本文设计的相对重点不在挡肩独立创新，而在包装释放与签体止退的协同。全纵长剥离缝把主要拖曳源在产品运动前移除，圆滑挡肩只在残余阻力和误操作中提供后手。这种分工可以减少“为了不脱签而不断加粗、加刺、加黏”的参数竞争，也有利于把开包体验、食品安全和制造一致性同时纳入评价。
+
+\subsection{局限与风险}
+
+第一，式\eqref{eq:pull-simple}把面筋-薄膜接触近似为分布摩擦，尚未显式描述液体膜、负压、局部吸附和大变形。第二，本文没有给出真实样件的力值、批次差异和消费者数据，$R_r\geq1.5$ 只是待验证门槛。第三，标准面筋样件与商业产品在配方、蒸煮和组织结构上可能差异显著，外部有效性必须由商业样品验证。第四，全纵长剥离会增加包装加工和印刷套准难度，若剥离线偏移，打开后可能留下薄膜条或尖锐边。第五，任何餐食竹签都涉及儿童、老人和口腔接触风险，挡肩外形和包装边缘应经过安全评估。
+
+从制造角度看，P2/P3 需要稳定的纵向剥离线、起剥舌和封口完整性；S1 需要控制挡肩同心度、表面粗糙度和竹材毛刺。量产前应进行抽样拉伸、跌落、热封强度、微生物屏障和食品接触迁移检查。若挡肩使竹签无法通过常规清洗或产生残留，应改用全剥离包装与更温和的表面处理，而不能继续增加几何复杂度。
+
+\section{结论}
+
+袋装竹签面筋的脱签问题应首先被视为包装接触约束与签体保持裕度不匹配的问题。普通端部开口使面筋在抽签过程中持续受到袋壁法向夹持和轴向拖曳，单纯提高竹签摩擦或挡肩高度会让保持结构承担过多负荷。本文提出全纵长剥离包装配合圆滑环形挡肩的协同方案：包装在产品轴向移动前解除大部分周向接触，签体再用无倒刺几何止退处理局部滑移。
+
+在工程实施上，应优先验证“先剥后抽”的包装主效应，再选择最小可行的孔径过盈和单个圆滑挡肩。试验应以完整脱签率、稳健安全比、相对滑移、破损等级和开包时间共同判定，并使用受控面筋样件与商业产品双层级验证。本文给出的 $R_r\geq1.5$、开包时间 8~s 和 30 次连续验证均为初始研究门槛，需经统计功效分析和实际试验修正。
+
+需要保持的结论边界是：本文提出的是机理模型、结构方案和实验路径，不是已经完成的实证研究。只有当包装构型、竹签几何和材料参数经过对照试验得到稳定结果后，才能形成面向生产的设计规范。
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{iso17480}
+ISO. Packaging - Accessible design - Ease of opening: ISO 17480:2015[S]. Geneva: International Organization for Standardization, 2015.
+
+\bibitem{wenk2016}
+Wenk S, Brombach C, Artigas G, J\"arvenp\"a\"a E, Steinemann N, Ziesemer K, Yildirim S. Evaluation of the accessibility of selected packaging by comparison of quantitative measurements of the opening forces and qualitative surveys through focus group studies[J]. Packaging Technology and Science, 2016, 29(11): 559--570. DOI: 10.1002/pts.2237.
+
+\bibitem{astm1894}
+ASTM International. Standard test method for static and kinetic coefficients of friction of plastic film and sheeting: ASTM D1894-24[S]. West Conshohocken: ASTM International, 2024.
+
+\bibitem{adhikari2001}
+Adhikari B, Howes T, Bhandari B R, Truong V. Stickiness in foods: A review of mechanisms and test methods[J]. International Journal of Food Properties, 2001, 4(1): 1--33. DOI: 10.1081/JFP-100002186.
+
+\bibitem{kazemeini2022}
+Kazemeini S M, Rosenthal A J. Artifacts and errors in the measurement of the stickiness of liquid foods with tack tests[J]. Journal of Texture Studies, 2022, 53(5): 601--608. DOI: 10.1111/jtxs.12620.
+
+\bibitem{kontogiorgos2016}
+Kontogiorgos V, Shah P, Bills P. Influence of supramolecular forces on the linear viscoelasticity of gluten[J]. Rheologica Acta, 2016, 55: 187--195. DOI: 10.1007/s00397-015-0901-8.
+
+\bibitem{farid2006}
+Farid T, Farid K. Fruit skewer: US7052059B2[P]. 2006-05-30.
+
+\bibitem{mockler2017}
+Mockler C, et al. Hybrid skewer: WO2017173418A1[P]. 2017-10-05.
+
+\bibitem{volk2024}
+Volk Enterprises, Inc. Skewers for holding food items: US20240306854A1[P]. 2024-09-19.
+
+\bibitem{gb4806}
+国家卫生和计划生育委员会. 食品安全国家标准 食品接触材料及制品通用安全要求: GB 4806.1-2016[S]. 北京: 中国标准出版社, 2016.
+
+\end{thebibliography}
+
+\end{document}
